@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: little-universe-api
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python -m ingestion.seed_glossary && python -m ingestion.load_all_tess
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: LU_CORS_ORIGINS
+        value: '["https://innrani.github.io","http://localhost:5173"]'

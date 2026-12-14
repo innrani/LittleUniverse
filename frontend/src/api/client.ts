@@ -1,7 +1,9 @@
 import type { Folded, GlossaryDetail, GlossaryTerm, LightCurve, NasaImage, Periodogram, StarDetail, StarSummary } from "../types";
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || "/api").replace(/\/+$/, "");
+
 async function get<T>(path: string): Promise<T> {
-  const res = await fetch(`/api${path}`);
+  const res = await fetch(`${API_BASE_URL}${path}`);
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
   return res.json() as Promise<T>;
 }

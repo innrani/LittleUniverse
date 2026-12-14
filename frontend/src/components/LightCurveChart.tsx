@@ -1,3 +1,4 @@
+import type { Data } from "plotly.js";
 import Plotly from "plotly.js-basic-dist-min";
 import createPlotlyComponent from "react-plotly.js/factory";
 
@@ -13,7 +14,7 @@ interface Props {
 }
 
 export default function LightCurveChart({ x, y, xTitle, yTitle, overlayX, overlayY }: Props) {
-  const data: Plotly.Data[] = [
+  const data: Data[] = [
     { x, y, type: "scattergl", mode: "markers", marker: { size: 3, color: "#6FC3C0" }, name: "Medidas" },
   ];
   if (overlayX && overlayY) {
