@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: little-universe-api
+    name: innrani-littleuniverse-api
     runtime: python
     plan: free
     region: oregon

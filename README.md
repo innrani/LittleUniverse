@@ -48,9 +48,10 @@ O frontend está configurado para GitHub Pages e a API FastAPI para Render.
 
 1. No GitHub, abra **Settings > Pages** e selecione **GitHub Actions** como fonte de publicação.
 2. No Render, crie um Blueprint usando este repositório e o arquivo `render.yaml`. O build do serviço instala as dependências, carrega o glossário e importa os metadados do catálogo NASA.
-3. Faça push para `main`; a ação publica o frontend em https://innrani.github.io/LittleUniverse/.
+3. Configure a variável de repositório `VITE_API_URL` em **Settings > Secrets and variables > Actions > Variables**, usando a URL da API gerada pelo Render seguida de `/api`.
+4. Faça push para `main` ou execute **Actions > Deploy to GitHub Pages > Run workflow**; o frontend será publicado em https://innrani.github.io/LittleUniverse/.
 
-Se o endereço público da API Render for diferente de `https://little-universe-api.onrender.com`, adicione a variável de repositório `VITE_API_URL` em **Settings > Secrets and variables > Actions > Variables**, com o endereço da API seguido de `/api` (por exemplo, `https://seu-servico.onrender.com/api`).
+Sem `VITE_API_URL`, o site exibirá uma mensagem indicando que a API precisa ser configurada.
 
 O catálogo implantado contém metadados. Curvas de luz não são baixadas em massa; elas precisam ser ingeridas separadamente. No plano gratuito do Render, o serviço pode entrar em suspensão após inatividade e demorar para responder ao primeiro acesso.
 
