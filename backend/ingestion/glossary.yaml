@@ -1,0 +1,75 @@
+# Cada termo tem dois textos: bebe (tradução direta) e aprendiz (introdução do passo a passo).
+terms:
+  - slug: btjd
+    term: BTJD
+    bebe: "É a data da observação, contada em dias desde um ponto de partida usado pela missão TESS."
+    aprendiz: "BTJD significa Barycentric TESS Julian Date. Vamos ver como ler esse número."
+    passos:
+      - "Astrônomos contam o tempo em dias corridos, sem meses nem anos. Esse sistema se chama data juliana."
+      - "A TESS usa a data juliana medida a partir do centro de massa do Sistema Solar (baricentro), para que o horário não dependa da posição da Terra."
+      - "BTJD é essa data menos 2457000, só para o número ficar menor. BTJD 2000 corresponde ao dia 2457000 + 2000 da data juliana."
+      - "Para ter uma data de calendário, a plataforma converte esse número para UTC."
+
+  - slug: fluxo
+    term: Fluxo
+    bebe: "É o brilho da estrela naquele momento. Aqui ele está normalizado: 1,0 é o brilho normal."
+    aprendiz: "Fluxo é a quantidade de luz que o telescópio recebeu. Vamos ver por que usamos 1,0 como referência."
+    passos:
+      - "O telescópio conta quanta luz chega de uma estrela a cada 2 minutos."
+      - "Essa contagem bruta varia de estrela para estrela, então dividimos tudo pela mediana."
+      - "Assim o brilho normal vira 1,0. Um valor de 0,99 significa 1% mais fraca que o normal."
+
+  - slug: curva-de-luz
+    term: Curva de luz
+    bebe: "É um gráfico do brilho da estrela ao longo do tempo."
+    aprendiz: "Uma curva de luz junta várias medidas de brilho em ordem de tempo. Vamos ler uma."
+    passos:
+      - "O eixo horizontal é o tempo. O eixo vertical é o fluxo, ou seja, o brilho."
+      - "Cada ponto é uma medida. Juntos, formam uma linha quase reta quando a estrela está estável."
+      - "Quedas curtas e repetidas no brilho são o que procuramos nas próximas etapas."
+
+  - slug: transito
+    term: Trânsito
+    bebe: "É quando um planeta passa na frente da estrela e bloqueia um pouquinho da luz."
+    aprendiz: "Um trânsito deixa uma marca na curva de luz. Vamos aprender a reconhecê-la."
+    passos:
+      - "Quando o planeta cruza a frente da estrela, uma parte da luz é bloqueada e o brilho cai."
+      - "A queda dura de minutos a horas e tem fundo quase plano."
+      - "Se a queda se repete em intervalos iguais, o intervalo é o período orbital."
+      - "Manchas estelares e estrelas binárias também causam quedas. Por isso a plataforma usa apenas planetas já confirmados."
+
+  - slug: periodo
+    term: Período orbital
+    bebe: "É o tempo que o planeta leva para dar uma volta completa em torno da estrela, em dias."
+    aprendiz: "O período é o intervalo entre dois trânsitos. Vamos medi-lo na curva."
+    passos:
+      - "Localize dois trânsitos seguidos na curva de luz."
+      - "Subtraia o tempo do primeiro do tempo do segundo. O resultado é o período."
+      - "Na curva dobrada pelo período, todos os trânsitos se empilham no mesmo ponto."
+
+  - slug: profundidade
+    term: Profundidade do trânsito
+    bebe: "É o quanto o brilho da estrela cai durante o trânsito, em porcentagem."
+    aprendiz: "A profundidade conta o tamanho do planeta em relação à estrela. Veja como."
+    passos:
+      - "Meça o brilho fora do trânsito: ele é 1,0."
+      - "Meça o brilho no fundo do trânsito, por exemplo 0,99."
+      - "A diferença, 0,01, equivale a 1%. Planetas maiores bloqueiam mais luz."
+
+  - slug: raio
+    term: Raio do planeta
+    bebe: "É o tamanho do planeta, comparado ao da Terra."
+    aprendiz: "O raio do planeta é calculado a partir da profundidade e do tamanho da estrela."
+    passos:
+      - "A profundidade do trânsito é aproximadamente o quadrado da razão entre o raio do planeta e o da estrela."
+      - "Conhecendo o raio da estrela, é possível encontrar o raio do planeta."
+      - "O resultado costuma ser dado em raios terrestres. 1,0 é o tamanho da Terra."
+
+  - slug: temperatura
+    term: Temperatura da estrela
+    bebe: "É o quão quente é a superfície da estrela, em kelvin. O Sol tem cerca de 5800 K."
+    aprendiz: "A temperatura efetiva diz a cor e o tipo da estrela."
+    passos:
+      - "Estrelas mais quentes tendem ao azul. Estrelas mais frias tendem ao vermelho."
+      - "O Sol, com cerca de 5800 K, é amarelo."
+      - "A temperatura ajuda a entender quanta luz e calor um planeta recebe."

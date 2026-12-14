@@ -1,0 +1,10 @@
+# Lista fechada do protótipo. Confira cada nome (hostname no NASA Exoplanet Archive)
+# e a existência de curvas SPOC de 2 min no MAST antes de rodar a ingestão.
+targets:
+  - host: "GJ 367"
+  - host: "pi Men"
+  - host: "TOI-700"
+  - host: "LHS 3844"
+  - host: "WASP-18"
+  - host: "TOI-270"
+  - host: "HD 21749"
