@@ -1,4 +1,4 @@
-import { Link, NavLink, Route, Routes } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import ModeToggle from "./components/ModeToggle";
 import Catalog from "./pages/Catalog";
 import Home from "./pages/Home";
@@ -7,17 +7,22 @@ import Learn from "./pages/Learn";
 import ObjectDetail from "./pages/ObjectDetail";
 
 export default function App() {
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+
   return (
     <>
-      <header className="top">
-        <Link to="/" className="brand">Little Universe</Link>
-        <nav>
-          <NavLink to="/objetos">Objetos</NavLink>
-          <NavLink to="/aprender">Aprender</NavLink>
-        </nav>
-        <ModeToggle />
-      </header>
-      <main>
+      {!isHome && (
+        <header className="top">
+          <Link to="/" className="brand">Little Universe</Link>
+          <nav>
+            <NavLink to="/objetos">Objetos</NavLink>
+            <NavLink to="/aprender">Aprender</NavLink>
+          </nav>
+          <ModeToggle />
+        </header>
+      )}
+      <main className={isHome ? "main-home" : ""}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/objetos" element={<Catalog />} />

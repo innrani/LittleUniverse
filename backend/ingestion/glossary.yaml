@@ -10,15 +10,6 @@ terms:
       - "BTJD é essa data menos 2457000, só para o número ficar menor. BTJD 2000 corresponde ao dia 2457000 + 2000 da data juliana."
       - "Para ter uma data de calendário, a plataforma converte esse número para UTC."
 
-  - slug: fluxo
-    term: Fluxo
-    bebe: "É o brilho da estrela naquele momento. Aqui ele está normalizado: 1,0 é o brilho normal."
-    aprendiz: "Fluxo é a quantidade de luz que o telescópio recebeu. Vamos ver por que usamos 1,0 como referência."
-    passos:
-      - "O telescópio conta quanta luz chega de uma estrela a cada 2 minutos."
-      - "Essa contagem bruta varia de estrela para estrela, então dividimos tudo pela mediana."
-      - "Assim o brilho normal vira 1,0. Um valor de 0,99 significa 1% mais fraca que o normal."
-
   - slug: curva-de-luz
     term: Curva de luz
     bebe: "É um gráfico do brilho da estrela ao longo do tempo."

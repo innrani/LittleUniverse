@@ -12,7 +12,14 @@ SOURCE = Path(__file__).parent / "glossary.yaml"
 def main() -> None:
     Base.metadata.create_all(engine)
     items = yaml.safe_load(SOURCE.read_text(encoding="utf-8"))["terms"]
+    active_slugs = {item["slug"] for item in items}
     with SessionLocal() as db:
+        db.query(LessonStep).filter(
+            LessonStep.term_slug.not_in(active_slugs)
+        ).delete(synchronize_session=False)
+        db.query(GlossaryTerm).filter(
+            GlossaryTerm.slug.not_in(active_slugs)
+        ).delete(synchronize_session=False)
         for item in items:
             db.query(LessonStep).filter(LessonStep.term_slug == item["slug"]).delete()
             term = GlossaryTerm(
